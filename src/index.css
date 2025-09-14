@@ -1,46 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  /* Text & Titles */
-  --color-text: #E0E0E0;          /* main text, light gray for readability */
-  --color-text-sec: #999595;          /* main text, light gray for readability */
-  --color-title: #F5D6C6;         /* warm accent for titles */
-
-  /* Backgrounds */
-  --color-background: #2C2B33;    /* main page background */
-  --color-card-bg: #373544;       /* card / container background */
-
-  /* Borders & Dividers */
-  --color-border: #4A4955;        /* subtle but visible border color */
-
-  /* Buttons */
-  --color-button-bg: #5A5A6A;     /* primary button background */
-  --color-button-text: #E0E0E0;   /* text on buttons */
-  --color-button-hover: #6C6C7D;  /* hover state for buttons */
-
-  /* Accent / Highlights */
-  --color-accent: #af6d59;        /* for links, hover underlines, badges */
-  --color-accent-muted: #D97F70;  /* lighter accent for subtle highlights */
+  --color-text: #E0E0E0;
+  --color-text-sec: #A6A6B0;
+  --color-title: #F5D6C6;
+  --color-background: #23222A;    
+  --color-card-bg: #302F3A;
+  --color-border: #47465A;
+  --color-button-bg: #af6d59;
+  --color-button-text: #fff;
+  --color-button-hover: #D97F70;
+  --color-accent: #af6d59;
+  --color-accent-muted: #D97F70;
 }
 
-* {
-    /* margin: 0;
-    padding: 0; */
-    box-sizing: border-box;
+html, body {
+  height: 100%;
 }
 
-html,body{
-    height: 100%;
+body {
+  font-family: 'Inter', 'Helvetica Neue', Arial, 'sans-serif';
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.65;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 2rem 1rem;
 }
 
-
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--color-background);
-    color: var(--color-text);
-    line-height: 1.6;
-    max-width: 80%;
-    margin: 0 auto;
-    padding: 1rem;
+input, button, textarea {
+  font-family: inherit;
 }
 
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.5rem;
+    max-width: 100vw;
+  }
+}

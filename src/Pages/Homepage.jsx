@@ -29,38 +29,53 @@ function Homepage() {
   const handleReadMore = (id) => navigate(`/view-blog?id=${id}`);
 
   return (
-    <section id="main">
-      <div id="post" className="space-y-6 grid grid-cols-2 gap-2 mt-3">
+    <section id="main" className="py-8">
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-4xl font-extrabold text-[var(--color-title)] tracking-tight">
+          Blog Posts
+        </h1>
+        <button
+          className="bg-transparent text-white px-5 py-2 rounded-lg font-semibold shadow hover:bg-[var(--color-accent)] transition focus:outline-none focus:ring-2 focus:ring-[var(--color-title)] focus:ring-opacity-60"
+          onClick={handleCreate}
+        >
+          + Create Blog
+        </button>
+      </div>
+      <div
+        id="post"
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+      >
         {posts.length > 0 ? (
           posts.map((post) => (
             <div
               key={post.id}
-              className="container bg-[var(--color-card-bg)] p-4 rounded-2xl shadow-md mb-3"
+              className="bg-[var(--color-card-bg)] p-6 rounded-2xl shadow-xl border border-[var(--color-border)] flex flex-col justify-between"
             >
-              <div className="post-content">
-                <h2 className="text-2xl font-semibold text-[var(--color-text)] mb-2">{post.title}</h2>
-                <div className="text-sm text-[var(--color-title)] flex gap-4 mb-3">
-                  <p>{post.author}</p>
-                  <p>{post.createdAt}</p>
+              <div>
+                <h2 className="text-2xl font-bold text-[var(--color-title)] mb-2">
+                  {post.title}
+                </h2>
+                <div className="text-xs text-[var(--color-text-sec)] flex gap-4 mb-3">
+                  <span>{post.author || "Unknown"}</span>
+                  <span>{post.createdAt}</span>
                 </div>
-                <p className="text-[var(--color-text-sec)]">{getContentPreview(post.content)}</p>
+                <p className="text-[var(--color-text-sec)] mb-4">
+                  {getContentPreview(post.content)}
+                </p>
               </div>
-              <button className="bg-[var(--color-button-bg)] text-[var(--color-button-text)] px-1 py-1 rounded-lg font-medium shadow-sm hover:bg-[var(--color-button-hover)] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-opacity-50 mt-1" onClick={() => handleReadMore(post.id)}>
+              <button
+                className="bg-trasnparent text-white px-4 py-2 rounded-lg font-bold shadow hover:bg-[var(--color-accent-muted)] transition focus:outline-none focus:ring-2 focus:ring-[var(--color-title)] focus:ring-opacity-60 mt-2"
+                onClick={() => handleReadMore(post.id)}
+              >
                 Read More
               </button>
             </div>
           ))
         ) : (
-          <p className="text-center text-[var(--color-accent-muted)]">No posts yet.</p>
+          <p className="text-center text-[var(--color-accent-muted)] col-span-2">
+            No posts yet.
+          </p>
         )}
-      </div>
-
-      <div className="mt-3">
-        <button className="bg-[var(--color-button-bg)] text-[var(--color-button-text)] px-1 py-1 rounded-lg font-medium shadow-sm hover:bg-[var(--color-button-hover)] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-opacity-50 mb-2" onClick={handleCreate}>
-                Create Blog
-        </button>
-        
-        
       </div>
     </section>
   );

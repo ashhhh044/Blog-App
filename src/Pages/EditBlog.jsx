@@ -14,7 +14,6 @@ function EditBlog() {
   const [author, setAuthor] = useState("");
   const editorInstance = useRef(null);
 
-  // Initialize EditorJS once when post is found
   useLayoutEffect(() => {
     if (!postId) {
       alert("No post specified.");
@@ -58,7 +57,6 @@ function EditBlog() {
     };
   }, [postId, navigate]);
 
-  // Save changes
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!editorInstance.current) return;
@@ -90,53 +88,59 @@ function EditBlog() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-4 bg-[var(--color-card-bg)] p-6 rounded-2xl shadow-md"
-      >
-        <div>
-          <label htmlFor="title" className="block text-lg font-semibold mb-1">
-            Title <span className="">*</span>
-          </label>
-          <input
-            type="text"
-            id="title"
-            required
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
-          />
-        </div>
+    <div className="max-w-2xl mx-auto py-8">
+      <div className="bg-[var(--color-card-bg)] rounded-2xl shadow-xl border border-[var(--color-border)] p-8">
+        <h1 className="text-3xl font-extrabold text-[var(--color-title)] mb-6 tracking-tight">
+          Edit Blog
+        </h1>
+        <form onSubmit={handleSubmit} className="space-y-7">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="title" className="text-base font-bold text-[var(--color-text)]">
+              Title <span className="text-[var(--color-accent)]">*</span>
+            </label>
+            <input
+              type="text"
+              id="title"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="bg-[var(--color-background)] border border-[var(--color-border)] rounded-lg px-4 py-2 text-[var(--color-text)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition"
+              placeholder="Edit blog title"
+              maxLength={100}
+            />
+          </div>
 
-        <div>
-          <label htmlFor="author" className="block text-lg font-semibold mb-1">
-            Author
-          </label>
-          <input
-            type="text"
-            id="author"
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            className="w-full px-3 py-2 border rounded-lg outline-none focus:ring-2 focus:ring-blue-400"
-          />
-        </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="author" className="text-base font-bold text-[var(--color-text)]">
+              Author
+            </label>
+            <input
+              type="text"
+              id="author"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              placeholder="Your name (optional)"
+              className="bg-[var(--color-background)] border border-[var(--color-border)] rounded-lg px-4 py-2 text-[var(--color-text-sec)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition"
+              maxLength={50}
+            />
+          </div>
 
-        <div>
-          <label className="block text-lg font-semibold mb-1">Content</label>
-          <div
-            id="editorjs"
-            className="border rounded-lg min-h-[200px] p-3"
-          />
-        </div>
+          <div className="flex flex-col gap-2">
+            <label className="text-base font-bold text-[var(--color-text)]">Content</label>
+            <div
+              id="editorjs"
+              className="bg-[var(--color-background)] border border-[var(--color-border)] rounded-lg min-h-[220px] p-4 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition"
+            />
+          </div>
 
-        <button
-          type="submit"
-          className="bg-[var(--color-button-bg)] text-[var(--color-button-text)] px-1 py-1 rounded-lg font-medium shadow-sm hover:bg-[var(--color-button-hover)] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:ring-opacity-50 mt-1"
-        >
-          Save Changes
-        </button>
-      </form>
+          <button
+            type="submit"
+            className="w-full bg-[var(--color-accent)] text-white py-3 rounded-lg font-bold text-lg tracking-wide shadow hover:bg-[var(--color-accent-muted)] transition-colors duration-250 focus:outline-none focus:ring-2 focus:ring-[var(--color-title)] focus:ring-opacity-60"
+          >
+            Save Changes
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
